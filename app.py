@@ -211,6 +211,13 @@ async def x_get(client: httpx.AsyncClient, path: str, params: dict) -> tuple[int
             "x_get 401 from X: token_len=%d, starts_AAAA=%s, has_pct=%s, charset_ok=%s",
             len(tok), tok.startswith("AAAA"), "%" in tok, bool(re.fullmatch(r"[A-Za-z0-9%\-_.]+", tok)),
         )
+        odd = sorted({"punct" if not c.isalnum() else "" for c in tok} - {""})
+        logging.warning(
+            "x_get 401 shape: letters=%d digits=%d punct_count=%d punct_kinds=%d has_colon=%s has_eq=%s has_dash=%s has_uscore=%s has_slash=%s has_plus=%s",
+            sum(c.isalpha() for c in tok), sum(c.isdigit() for c in tok),
+            sum(not c.isalnum() for c in tok), len({c for c in tok if not c.isalnum()}),
+            ":" in tok, "=" in tok, "-" in tok, "_" in tok, "/" in tok, "+" in tok,
+        )
         raise UpstreamError(502, "x_auth_failed")
     if r.status_code == 429:
         raise UpstreamError(503, "x_rate_limited")
