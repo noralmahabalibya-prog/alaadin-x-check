@@ -5,6 +5,7 @@ Uses only X API v2 endpoints, no expansions.
 """
 import asyncio
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -18,6 +19,11 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("app").setLevel(logging.INFO)
+log = logging.getLogger("alaadin_x_check")
+log.setLevel(logging.INFO)
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -45,7 +51,23 @@ _user_locks: dict[str, asyncio.Lock] = {}
 
 
 def token() -> str:
-    return os.environ.get("X_BEARER_TOKEN", "").strip()
+    """Clean the bearer token: drop quotes, a 'Bearer ' prefix, and any whitespace/newlines."""
+    val = os.environ.get("X_BEARER_TOKEN", "").strip()
+    for q in ('"', "'"):
+        if len(val) >= 2 and val.startswith(q) and val.endswith(q):
+            val = val[1:-1].strip()
+    val = val.strip('"').strip("'").strip()
+    if val[:7].lower() == "bearer ":
+        val = val[7:]
+    return re.sub(r"\s+", "", val)
+
+
+def token_ascii_ok(val: str) -> bool:
+    try:
+        val.encode("ascii")
+    except UnicodeEncodeError:
+        return False
+    return all(32 <= ord(c) < 127 for c in val)
 
 
 def daily_limit() -> int:
@@ -167,9 +189,17 @@ class UpstreamError(Exception):
 
 
 async def x_get(client: httpx.AsyncClient, path: str, params: dict) -> tuple[int, dict]:
+    tok = token()
+    if not token_ascii_ok(tok):
+        logging.warning("x_get token_has_non_ascii=True, len=%d", len(tok))
+        raise UpstreamError(502, "x_auth_failed")
     try:
-        r = await client.get(X_API + path, params=params, headers={"Authorization": f"Bearer {token()}"})
-    except httpx.HTTPError:
+        r = await client.get(X_API + path, params=params, headers={"Authorization": f"Bearer {tok}"})
+    except httpx.HTTPError as exc:
+        msg = str(exc)[:120]
+        if tok:
+            msg = msg.replace(tok, "[redacted]")
+        logging.warning("x_get HTTPError: %s: %s", type(exc).__name__, msg)
         raise UpstreamError(502, "x_unreachable")
     try:
         data = r.json()
