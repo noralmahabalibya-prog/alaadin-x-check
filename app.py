@@ -206,6 +206,11 @@ async def x_get(client: httpx.AsyncClient, path: str, params: dict) -> tuple[int
     except Exception:
         data = {}
     if r.status_code == 401:
+        # Shape only, never the token itself.
+        logging.warning(
+            "x_get 401 from X: token_len=%d, starts_AAAA=%s, has_pct=%s, charset_ok=%s",
+            len(tok), tok.startswith("AAAA"), "%" in tok, bool(re.fullmatch(r"[A-Za-z0-9%\-_.]+", tok)),
+        )
         raise UpstreamError(502, "x_auth_failed")
     if r.status_code == 429:
         raise UpstreamError(503, "x_rate_limited")
