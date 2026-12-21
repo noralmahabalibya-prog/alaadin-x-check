@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص حسابات X — Alaadin X Check</title>
+<meta name="description" content="افحص حسابك على X: حالة الحساب، حظر البحث (Shadowban)، المحتوى الحساس، والنشاط والتفاعل — عبر X API الرسمي.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M8 7h4.6l4 5.6L21.3 7H25l-6.6 7.9L25.5 25h-4.6l-4.4-6.1L11 25H7.3l7-8.3z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--card:#16181c;--card2:#0f1419;--line:#2f3336;--text:#e7e9ea;--muted:#71767b;--blue:#1d9bf0;--green:#00ba7c;--amber:#ffd400;--red:#f4212e}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;line-height:1.6;
+background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(29,155,240,.18),transparent 70%)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
+.logo{width:34px;height:34px;border-radius:9px;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:20px}
+.lang{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 16px;font:inherit;font-weight:600;cursor:pointer}
+.lang:hover{background:var(--card)}
+.hero{text-align:center;padding:36px 0 22px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin:0 0 10px;font-weight:800;letter-spacing:-.5px}
+.hero p{color:var(--muted);margin:0 auto;max-width:640px;font-size:1.05rem}
+.search{display:flex;gap:10px;max-width:680px;margin:26px auto 8px;background:rgba(22,24,28,.75);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,155,240,.2)}
+.inp{flex:1;display:flex;align-items:center;gap:6px;padding:0 12px;min-width:0}
+.inp span{color:var(--muted);font-weight:700;font-size:1.1rem}
+.inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:1.05rem;padding:12px 0;direction:ltr;text-align:start}
+.inp input::placeholder{color:#555b61}
+.btn{border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,background .15s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-primary:disabled{opacity:.6;cursor:progress}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:#1d1f23}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.loading .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hint{text-align:center;color:var(--muted);font-size:.88rem}
+.msg{max-width:680px;margin:16px auto;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:none}
+.msg.err{display:block;border-color:rgba(244,33,46,.5);background:rgba(244,33,46,.08)}
+.msg.info{display:block;border-color:rgba(29,155,240,.5)}
+#results{display:none;margin:28px 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.profile{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:50%;background:#2f3336;object-fit:cover;flex:none;border:2px solid var(--line)}
+.p-main{flex:1;min-width:220px}
+.p-name{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.p-handle{color:var(--muted);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.p-bio{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;color:#cfd3d6}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.95rem}
+.stats b{color:var(--text)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.blue{color:#fff;background:var(--blue);border-color:var(--blue)}
+.badge.gold{color:#000;background:#e2b719;border-color:#e2b719}
+.badge.gray{color:#fff;background:#829aab;border-color:#829aab}
+.meta-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-inline-start:auto;color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.avatar{width:68px;height:68px}}
+.check{display:flex;flex-direction:column;gap:10px}
+.check-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.check-t{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.check-d{color:#c4c9cd;font-size:.95rem;margin:0}
+.pill{font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.pill.green{color:var(--green);background:rgba(0,186,124,.12);border-color:rgba(0,186,124,.4)}
+.pill.amber{color:var(--amber);background:rgba(255,212,0,.1);border-color:rgba(255,212,0,.4)}
+.pill.red{color:var(--red);background:rgba(244,33,46,.12);border-color:rgba(244,33,46,.4)}
+.pill.gray{color:var(--muted);background:rgba(113,118,123,.12);border-color:rgba(113,118,123,.4)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:4px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kv small{display:block;color:var(--muted);font-size:.78rem}
+.kv b{font-size:1.02rem}
+.recs{margin-top:14px}
+.recs h3{margin:0 0 8px;font-size:1.05rem}
+.recs ul{margin:0;padding-inline-start:22px;color:#cfd3d6}
+.recs li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.note{margin-top:18px;color:var(--muted);font-size:.88rem;border-top:1px dashed var(--line);padding-top:12px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);text-align:center;font-size:.92rem}
+footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">𝕏</div><span data-i18n="brand">فحص حسابات X</span></div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">هل حسابك على X عليه قيود؟</h1>
+    <p data-i18n="subtitle">افحص حالة الحساب وحظر البحث (Shadowban) وعلامة المحتوى الحساس ومستوى النشاط والتفاعل، باستخدام X API الرسمي.</p>
+    <form class="search" id="form" autocomplete="off">
+      <div class="inp"><span>@</span><input id="q" type="text" maxlength="120" placeholder="username أو رابط x.com/username" spellcheck="false" autocapitalize="off"></div>
+      <button class="btn btn-primary" id="go" type="submit"><span class="spin"></span><span data-i18n="check">فحص الحساب</span></button>
+    </form>
+    <div class="hint" data-i18n="hint">يدعم: @username أو username أو رابط الحساب. النتائج تُحفظ 30 دقيقة لتوفير الرصيد.</div>
+    <div class="msg" id="msg" role="alert"></div>
+  </section>
+
+  <section id="results">
+    <div class="card">
+      <div class="profile" id="profile"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="card recs" id="recsBox"><h3 data-i18n="recs">التوصيات</h3><ul id="recs"></ul></div>
+    <div class="actions">
+      <a class="btn btn-primary" id="share" target="_blank" rel="noopener noreferrer" data-i18n="share">شارك النتيجة على X</a>
+      <button class="btn btn-ghost" id="copy" type="button" data-i18n="copy">نسخ التقرير</button>
+      <a class="btn btn-ghost" id="openX" target="_blank" rel="noopener noreferrer" data-i18n="openX">فتح الحساب على X</a>
+    </div>
+    <p class="note" data-i18n="note">ملاحظة: الفحص يعتمد على X API الرسمي (v2). فحص اقتراحات البحث وإخفاء الردود (Reply Deboosting) غير متاح عبر واجهة X الرسمية، لذلك لا يشمله هذا الموقع. النتائج تُحفظ مؤقتاً لمدة 30 دقيقة، وحظر البحث لا يمكن اختباره إلا إذا نشر الحساب منشوراً عاماً خلال آخر 7 أيام.</p>
+  </section>
+
+  <footer>
+    <div data-i18n="madeBy">من إعداد</div>
+    <div class="links">
+      <a href="https://x.com/Alaadin32" target="_blank" rel="noopener noreferrer">𝕏 @Alaadin32</a>
+      <a href="https://t.me/Alaadin32" target="_blank" rel="noopener noreferrer">Telegram @Alaadin32</a>
+    </div>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var T = {
+ ar:{brand:"فحص حسابات X",title:"هل حسابك على X عليه قيود؟",subtitle:"افحص حالة الحساب وحظر البحث (Shadowban) وعلامة المحتوى الحساس ومستوى النشاط والتفاعل، باستخدام X API الرسمي.",
+  check:"فحص الحساب",hint:"يدعم: @username أو username أو رابط الحساب. النتائج تُحفظ 30 دقيقة لتوفير الرصيد.",ph:"username أو رابط x.com/username",
+  recs:"التوصيات",share:"شارك النتيجة على X",copy:"نسخ التقرير",openX:"فتح الحساب على X",copied:"تم نسخ التقرير ✓",
+  note:"ملاحظة: الفحص يعتمد على X API الرسمي (v2). فحص اقتراحات البحث وإخفاء الردود (Reply Deboosting) غير متاح عبر واجهة X الرسمية، لذلك لا يشمله هذا الموقع. النتائج تُحفظ مؤقتاً لمدة 30 دقيقة، وحظر البحث لا يمكن اختباره إلا إذا نشر الحساب منشوراً عاماً خلال آخر 7 أيام.",
+  madeBy:"من إعداد",followers:"متابع",following:"يتابع",posts:"منشور",age:"عمر الحساب",cached:"نتيجة محفوظة",fresh:"فحص جديد",checkedAt:"وقت الفحص",
+  cStatus:"حالة الحساب",cSearch:"فحص حظر البحث — Search Ban",cSens:"علامة المحتوى الحساس",cAct:"مؤشر النشاط والتفاعل",
+  s_active:"سليم",s_protected:"محمي",s_suspended:"موقوف",s_not_found:"غير موجود",s_unknown:"غير معروف",
+  b_ok:"سليم",b_suspected_ban:"مشتبه بحظر بحث",b_inconclusive:"غير كافٍ للتحقق",b_protected:"غير متاح (حساب محمي)",b_not_applicable:"لا ينطبق",b_error:"تعذر الفحص",
+  x_ok:"سليم",x_warning:"تنبيه",x_no_tweets:"لا توجد منشورات",x_not_applicable:"لا ينطبق",
+  a_good:"جيد",a_mid:"متوسط",a_low:"ضعيف",a_na:"لا ينطبق",
+  d_active:"الحساب موجود ونشط وغير موقوف.",d_protected:"الحساب محمي (خاص)، منشوراته لا تظهر للعامة ولا في البحث.",d_suspended:"الحساب موقوف من X.",d_not_found:"لم يتم العثور على هذا الحساب. تأكد من الاسم أو قد يكون الحساب محذوفاً.",
+  d_ok:"منشورات الحساب الأخيرة تظهر في بحث X.",d_suspected_ban:"الحساب نشر منشورات عامة خلال آخر 6.5 أيام، لكن بحث from:username لم يُظهر أي منشور! قد يكون هناك حظر بحث.",
+  d_inconclusive:"لا توجد منشورات أصلية عامة خلال آخر 6.5 أيام. بحث X يفهرس آخر 7 أيام فقط، لذلك نحتاج منشوراً عاماً حديثاً لاختبار حظر البحث.",
+  d_protected_b:"لا يمكن فحص البحث لحساب محمي.",d_na:"لا ينطبق على هذه الحالة.",d_error:"تعذر إجراء فحص البحث الآن.",
+  d_sens_ok:"لا توجد منشورات حديثة معلّمة كمحتوى حساس.",d_sens_warn:"بعض المنشورات الحديثة معلّمة كمحتوى حساس، وهذا قد يقلل ظهور الحساب.",d_sens_none:"لا توجد منشورات أصلية لفحصها.",
+  flagged:"معلّمة كحساس",ofChecked:"من أصل",avgLikes:"متوسط الإعجابات",avgReplies:"متوسط الردود",avgReposts:"متوسط إعادة النشر",avgImpr:"متوسط المشاهدات",lastPost:"آخر منشور منذ",days:"يوم",engRate:"معدل التفاعل",ratio:"نسبة المتابعين/المتابَعين",recent:"منشورات آخر 6.5 أيام",searchHits:"نتائج البحث",
+  years:"سنة",months:"شهر",loading:"جاري الفحص...",netErr:"تعذر الاتصال بالخادم. حاول مرة أخرى.",empty:"اكتب اسم المستخدم أولاً.",
+  verified_blue:"موثّق",verified_business:"مؤسسة",verified_government:"حكومي",
+  r_suspended:"الحساب موقوف. قدّم اعتراضاً عبر نموذج X الرسمي وراجع قواعد X.",r_notfound:"تأكد من كتابة اسم المستخدم بشكل صحيح.",
+  r_protected:"الحساب محمي: اجعل الحساب عاماً إذا أردت فحص ظهوره في البحث.",r_ban:"لا تنشر روابط كثيرة أو محتوى مكرر، وتجنب المتابعة/الإلغاء الجماعي والردود المتطابقة، وانتظر أياماً ثم أعد الفحص.",
+  r_ok:"لم نجد مؤشرات على حظر البحث. استمر في النشر المنتظم والتفاعل الطبيعي.",r_inconclusive:"انشر منشوراً عاماً ثم أعد الفحص بعد قليل لاختبار حظر البحث.",
+  r_sens:"راجع إعدادات المحتوى الحساس في حسابك وتجنب وضع علامة الحساسية على منشوراتك إن لم تكن كذلك.",
+  r_inactive:"الحساب لم ينشر منذ فترة طويلة. النشر المنتظم يساعد على ظهور الحساب.",r_ratio:"عدد من تتابعهم أكبر بكثير من متابعيك، وهذا مؤشر قد يربطه البعض بالسلوك المزعج.",
+  r_loweng:"التفاعل على المنشورات الأخيرة منخفض مقارنة بعدد المتابعين. جرّب محتوى أصلياً وأوقات نشر مناسبة.",r_new:"الحساب جديد نسبياً؛ الحسابات الجديدة قد تحصل على وصول أقل في البداية."},
+ en:{brand:"X Account Check",title:"Is your X account restricted?",subtitle:"Check account status, Search Ban (shadowban), sensitive-content flags and activity & engagement health, using the official X API.",
+  check:"Check account",hint:"Works with @username, username or a profile link. Results are cached for 30 minutes to save credits.",ph:"username or x.com/username link",
+  recs:"Recommendations",share:"Share result on X",copy:"Copy report",openX:"Open profile on X",copied:"Report copied ✓",
+  note:"Note: checks use the official X API (v2). Search-suggestion bans and reply deboosting aren't exposed by X's official API, so this site can't test them. Results are cached for 30 minutes, and Search Ban can only be tested if the account posted publicly in the last 7 days.",
+  madeBy:"Made by",followers:"Followers",following:"Following",posts:"Posts",age:"Account age",cached:"Cached result",fresh:"Fresh check",checkedAt:"Checked",
+  cStatus:"Account Status",cSearch:"Search Ban Check",cSens:"Sensitive Content Flag",cAct:"Engagement & Activity Health",
+  s_active:"Active",s_protected:"Protected",s_suspended:"Suspended",s_not_found:"Not found",s_unknown:"Unknown",
+  b_ok:"OK",b_suspected_ban:"Suspected search ban",b_inconclusive:"Inconclusive",b_protected:"Unavailable (protected)",b_not_applicable:"N/A",b_error:"Check failed",
+  x_ok:"OK",x_warning:"Warning",x_no_tweets:"No posts",x_not_applicable:"N/A",
+  a_good:"Good",a_mid:"Average",a_low:"Low",a_na:"N/A",
+  d_active:"The account exists, is active and not suspended.",d_protected:"The account is protected; its posts aren't public and don't appear in search.",d_suspended:"The account is suspended by X.",d_not_found:"This account wasn't found. Check the spelling, or it may have been deleted.",
+  d_ok:"The account's recent posts appear in X Search.",d_suspected_ban:"The account posted public posts in the last 6.5 days, yet a from:username search returned nothing! It may be search-banned.",
+  d_inconclusive:"No public original posts in the last 6.5 days. X Search only indexes the last 7 days, so a recent public post is needed to test Search Ban.",
+  d_protected_b:"Search can't be checked for a protected account.",d_na:"Not applicable in this case.",d_error:"The search check couldn't be completed right now.",
+  d_sens_ok:"No recent posts are flagged as sensitive.",d_sens_warn:"Some recent posts are flagged as sensitive, which can reduce the account's reach.",d_sens_none:"No original posts to inspect.",
+  flagged:"flagged sensitive",ofChecked:"of",avgLikes:"Avg likes",avgReplies:"Avg replies",avgReposts:"Avg reposts",avgImpr:"Avg views",lastPost:"Last post",days:"days ago",engRate:"Engagement rate",ratio:"Followers/following",recent:"Posts in last 6.5 days",searchHits:"Search results",
+  years:"y",months:"mo",loading:"Checking...",netErr:"Couldn't reach the server. Please try again.",empty:"Enter a username first.",
+  verified_blue:"Verified",verified_business:"Business",verified_government:"Government",
+  r_suspended:"The account is suspended. Appeal via X's official form and review the X Rules.",r_notfound:"Make sure the username is spelled correctly.",
+  r_protected:"The account is protected: make it public if you want to test its visibility in search.",r_ban:"Avoid lots of links or duplicate content, mass follow/unfollow and identical replies; wait a few days and re-check.",
+  r_ok:"No signs of a search ban. Keep posting regularly and engaging naturally.",r_inconclusive:"Publish a public post, then re-check shortly to test Search Ban.",
+  r_sens:"Review your sensitive-media settings and avoid marking your posts as sensitive unless they are.",
+  r_inactive:"The account hasn't posted in a long time. Regular posting helps visibility.",r_ratio:"Following far exceeds followers, a pattern sometimes associated with spammy behaviour.",
+  r_loweng:"Engagement on recent posts is low relative to followers. Try original content and better posting times.",r_new:"The account is relatively new; new accounts can get less reach at first."}
+};
+var lang = "ar";
+try { var saved = localStorage.getItem("axc_lang"); if (saved === "en" || saved === "ar") lang = saved; } catch(e){}
+var last = null;
+function t(k){ return (T[lang][k] !== undefined) ? T[lang][k] : (T.ar[k] || k); }
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
+function fmt(n){ if (n === null || n === undefined) return "—"; try { return new Intl.NumberFormat(lang === "ar" ? "ar" : "en", {notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1}).format(n); } catch(e){ return String(n); } }
+function fmtAge(d){ if (d === null || d === undefined) return "—"; if (d >= 365) { var y = Math.floor(d/365), m = Math.floor((d%365)/30); return fmt(y) + " " + t("years") + (m ? " " + fmt(m) + " " + t("months") : ""); } if (d >= 30) return fmt(Math.floor(d/30)) + " " + t("months"); return fmt(d) + " " + t("days").replace(/ ago|منذ /," ").trim(); }
+
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  var nodes = document.querySelectorAll("[data-i18n]"); for (var i=0;i<nodes.length;i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+  $("q").placeholder = t("ph"); $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  document.title = lang === "ar" ? "فحص حسابات X — Alaadin X Check" : "X Account Check — Alaadin X Check";
+  if ($("msg").dataset.code) showMsg($("msg").dataset.code, $("msg").dataset.kind, null, true);
+  if (last) render(last);
+}
+$("langBtn").addEventListener("click", function(){ lang = lang === "ar" ? "en" : "ar"; try{ localStorage.setItem("axc_lang", lang);}catch(e){} applyLang(); });
+
+function showMsg(text, kind, code, keep){
+  var m = $("msg"); m.className = "msg " + (kind || "err"); m.textContent = text;
+  if (!keep) { m.dataset.code = code || ""; m.dataset.kind = kind || "err"; }
+}
+function hideMsg(){ var m = $("msg"); m.className = "msg"; m.textContent = ""; m.dataset.code = ""; }
+function toast(s){ var x = $("toast"); x.textContent = s; x.classList.add("show"); setTimeout(function(){ x.classList.remove("show"); }, 1800); }
+
+function pill(cls, text){ return el("span", "pill " + cls, text); }
+function checkCard(icon, title, pillEl, desc, kvItems){
+  var c = el("div", "card check"); var h = el("div", "check-h"); var tt = el("div", "check-t"); tt.appendChild(el("span", "", icon)); tt.appendChild(el("span", "", title));
+  h.appendChild(tt); h.appendChild(pillEl); c.appendChild(h); c.appendChild(el("p", "check-d", desc));
+  if (kvItems && kvItems.length){ var kv = el("div", "kv"); kvItems.forEach(function(it){ var d = el("div"); d.appendChild(el("small", "", it[0])); d.appendChild(el("b", "", it[1])); kv.appendChild(d); }); c.appendChild(kv); }
+  return c;
+}
+
+function activityLevel(r){
+  var a = r.activity; if (!a || !a.tweets_checked) return "na";
+  var score = 0;
+  if (a.days_since_last_post !== null && a.days_since_last_post <= 3) score += 2; else if (a.days_since_last_post !== null && a.days_since_last_post <= 14) score += 1;
+  if (a.engagement_rate_pct !== null && a.engagement_rate_pct >= 1) score += 2; else if (a.engagement_rate_pct !== null && a.engagement_rate_pct >= 0.2) score += 1;
+  else if (a.engagement_rate_pct === null && a.avg && a.avg.likes >= 1) score += 1;
+  return score >= 3 ? "good" : (score >= 1 ? "mid" : "low");
+}
+
+function recommendations(r){
+  var out = []; var st = r.account_status; var sb = (r.search_ban || {}).status;
+  if (st === "suspended") out.push("r_suspended");
+  else if (st === "not_found") out.push("r_notfound");
+  else if (st === "protected") out.push("r_protected");
+  else {
+    if (sb === "suspected_ban") out.push("r_ban"); else if (sb === "ok") out.push("r_ok"); else if (sb === "inconclusive") out.push("r_inconclusive");
+    if (r.sensitive && r.sensitive.status === "warning") out.push("r_sens");
+    var a = r.activity, p = r.profile;
+    if (a && a.days_since_last_post !== null && a.days_since_last_post > 14) out.push("r_inactive");
+    if (p && p.following_count > 500 && p.followers_count * 3 < p.following_count) out.push("r_ratio");
+    if (a && a.engagement_rate_pct !== null && a.engagement_rate_pct < 0.2 && a.tweets_checked) out.push("r_loweng");
+    if (p && p.account_age_days !== null && p.account_age_days < 90) out.push("r_new");
+  }
+  return out;
+}
+
+function statusInfo(st){ return {active:["green","s_active","d_active"], protected:["amber","s_protected","d_protected"], suspended:["red","s_suspended","d_suspended"], not_found:["gray","s_not_found","d_not_found"]}[st] || ["gray","s_unknown","d_na"]; }
+function searchInfo(sb){ return {ok:["green","b_ok","d_ok"], suspected_ban:["red","b_suspected_ban","d_suspected_ban"], inconclusive:["amber","b_inconclusive","d_inconclusive"], protected:["gray","b_protected","d_protected_b"], not_applicable:["gray","b_not_applicable","d_na"], error:["gray","b_error","d_error"]}[sb] || ["gray","b_not_applicable","d_na"]; }
+
+function render(r){
+  last = r; var p = r.profile;
+  var prof = $("profile"); prof.textContent = "";
+  if (p) {
+    var img = el("img", "avatar"); img.alt = ""; img.referrerPolicy = "no-referrer";
+    var u = String(p.profile_image_url || "").replace("_normal.", "_400x400.");
+    if (/^https:\/\/pbs\.twimg\.com\//.test(u)) img.src = u;
+    prof.appendChild(img);
+  }
+  var main = el("div", "p-main");
+  var nm = el("div", "p-name");
+  nm.appendChild(el("span", "", p ? p.name : ("@" + r.username)));
+  if (p && p.verified_type && p.verified_type !== "none") {
+    var bc = p.verified_type === "business" ? "gold" : (p.verified_type === "government" ? "gray" : "blue");
+    nm.appendChild(el("span", "badge " + bc, "✔ " + t("verified_" + (["blue","business","government"].indexOf(p.verified_type) >= 0 ? p.verified_type : "blue"))));
+  }
+  main.appendChild(nm);
+  var hd = el("div"); var ha = el("a", "p-handle", "@" + (p ? p.username : r.username)); ha.href = "https://x.com/" + encodeURIComponent(p ? p.username : r.username); ha.target = "_blank"; ha.rel = "noopener noreferrer"; hd.appendChild(ha); main.appendChild(hd);
+  if (p && p.description) main.appendChild(el("p", "p-bio", p.description));
+  if (p) {
+    var st = el("div", "stats");
+    [[p.followers_count,"followers"],[p.following_count,"following"],[p.tweet_count,"posts"]].forEach(function(x){ var s = el("span"); s.appendChild(el("b", "", fmt(x[0]))); s.appendChild(document.createTextNode(" " + t(x[1]))); st.appendChild(s); });
+    var ag = el("span"); ag.appendChild(document.createTextNode(t("age") + ": ")); ag.appendChild(el("b", "", fmtAge(p.account_age_days))); st.appendChild(ag);
+    main.appendChild(st);
+  }
+  prof.appendChild(main);
+  var meta = el("div", "meta-line"); meta.appendChild(el("span", "badge", r.cached ? t("cached") : t("fresh"))); prof.appendChild(meta);
+
+  var cards = $("cards"); cards.textContent = "";
+  var si = statusInfo(r.account_status);
+  cards.appendChild(checkCard("👤", t("cStatus"), pill(si[0], t(si[1])), t(si[2])));
+  var sb = r.search_ban || {status:"not_applicable"}; var bi_ = searchInfo(sb.status);
+  var skv = [];
+  if (p && r.account_status === "active") { skv.push([t("recent"), fmt(sb.recent_tweets)]); if (sb.search_results !== null && sb.search_results !== undefined) skv.push([t("searchHits"), fmt(sb.search_results)]); }
+  cards.appendChild(checkCard("🔍", t("cSearch"), pill(bi_[0], t(bi_[1])), t(bi_[2]), skv));
+  var se = r.sensitive || {status:"not_applicable"};
+  var seCls = se.status === "ok" ? "green" : (se.status === "warning" ? "amber" : "gray");
+  var seDesc = se.status === "ok" ? t("d_sens_ok") : (se.status === "warning" ? t("d_sens_warn") : (se.status === "no_tweets" ? t("d_sens_none") : t("d_na")));
+  var seKv = (se.status === "ok" || se.status === "warning") ? [[t("flagged"), fmt(se.flagged) + " " + t("ofChecked") + " " + fmt(se.checked)]] : [];
+  cards.appendChild(checkCard("⚠️", t("cSens"), pill(seCls, t("x_" + se.status)), seDesc, seKv));
+  var lvl = (r.account_status === "active" || r.account_status === "protected") ? activityLevel(r) : "na";
+  var a = r.activity; var akv = [];
+  if (a && a.tweets_checked) {
+    if (a.avg) { akv.push([t("avgLikes"), fmt(a.avg.likes)]); akv.push([t("avgReplies"), fmt(a.avg.replies)]); akv.push([t("avgReposts"), fmt(a.avg.reposts)]); if (a.avg.impressions !== null && a.avg.impressions !== undefined) akv.push([t("avgImpr"), fmt(a.avg.impressions)]); }
+    if (a.days_since_last_post !== null) akv.push([t("lastPost"), fmt(a.days_since_last_post) + " " + t("days")]);
+    if (a.engagement_rate_pct !== null) akv.push([t("engRate"), fmt(a.engagement_rate_pct) + "%"]);
+  }
+  if (p && p.follower_ratio !== null && p.follower_ratio !== undefined) akv.push([t("ratio"), fmt(p.follower_ratio)]);
+  var lvlCls = {good:"green", mid:"amber", low:"red", na:"gray"}[lvl];
+  var aDesc = lvl === "na" ? t("d_na") : (a && a.tweets_checked ? "" : t("d_sens_none"));
+  cards.appendChild(checkCard("📈", t("cAct"), pill(lvlCls, t("a_" + lvl)), aDesc, akv));
+
+  var recs = $("recs"); recs.textContent = ""; recommendations(r).forEach(function(k){ recs.appendChild(el("li", "", t(k))); });
+  $("recsBox").hidden = !recs.childNodes.length;
+
+  var handle = p ? p.username : r.username;
+  $("openX").href = "https://x.com/" + encodeURIComponent(handle);
+  var summary = reportText(r);
+  $("share").href = "https://x.com/intent/tweet?text=" + encodeURIComponent(summary);
+  $("results").style.display = "block";
+}
+
+function reportText(r){
+  var p = r.profile; var handle = p ? p.username : r.username;
+  var si = statusInfo(r.account_status); var bi2 = searchInfo((r.search_ban || {}).status);
+  var se = (r.sensitive || {}).status;
+  var lines = [];
+  if (lang === "ar") {
+    lines.push("نتيجة فحص حساب @" + handle + " على X:");
+    lines.push("• حالة الحساب: " + t(si[1]));
+    lines.push("• حظر البحث: " + t(bi2[1]));
+    if (se === "ok" || se === "warning") lines.push("• المحتوى الحساس: " + t("x_" + se));
+  } else {
+    lines.push("X account check for @" + handle + ":");
+    lines.push("• Account status: " + t(si[1]));
+    lines.push("• Search ban: " + t(bi2[1]));
+    if (se === "ok" || se === "warning") lines.push("• Sensitive content: " + t("x_" + se));
+  }
+  lines.push(location.origin + "/");
+  return lines.join("\n");
+}
+
+$("copy").addEventListener("click", function(){
+  if (!last) return; var txt = reportText(last);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast(t("copied")); }, function(){ fallbackCopy(txt); });
+  else fallbackCopy(txt);
+});
+function fallbackCopy(txt){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(t("copied")); } catch(e){} document.body.removeChild(ta); }
+
+$("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var v = $("q").value.trim();
+  if (!v) { showMsg(t("empty"), "err", "__empty"); return; }
+  hideMsg(); var btn = $("go"); btn.disabled = true; btn.classList.add("loading");
+  $("results").style.display = "none";
+  fetch("/api/check?username=" + encodeURIComponent(v), {headers: {"Accept": "application/json"}})
+    .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(j){ return {ok: res.ok, j: j}; }); })
+    .then(function(x){
+      if (!x.ok || !x.j.ok) { var m = x.j && x.j.message ? (x.j.message[lang] || x.j.message.ar) : t("netErr"); showMsg(m, "err", "__srv"); $("msg")._srv = x.j && x.j.message; return; }
+      render(x.j);
+    })
+    .catch(function(){ showMsg(t("netErr"), "err", "__net"); })
+    .then(function(){ btn.disabled = false; btn.classList.remove("loading"); });
+});
+
+applyLang();
+})();
+</script>
+</body>
+</html>
