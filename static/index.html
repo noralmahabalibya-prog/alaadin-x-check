@@ -82,6 +82,27 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .recs li{margin:4px 0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .note{margin-top:18px;color:var(--muted);font-size:.88rem;border-top:1px dashed var(--line);padding-top:12px}
+/* Promo: Alaa's Tools & Services */
+.promo{margin:36px 0 0;padding:22px 18px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(29,155,240,.06),transparent 60%),rgba(15,20,25,.6)}
+.promo-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 4px 14px}
+.promo-head h2{margin:0;font-size:1.15rem;font-weight:800}
+.promo-head span{color:var(--muted);font-size:.82rem}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.promo-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--card2);transition:border-color .2s,transform .2s}
+.promo-card:hover{border-color:#3e4448;transform:translateY(-2px)}
+.promo-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(29,155,240,.12);border:1px solid rgba(29,155,240,.3)}
+.promo-card h3{margin:2px 0 0;font-size:1rem;font-weight:800;line-height:1.4}
+.promo-card p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+.promo-btn{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--text)!important;font-weight:700;font-size:.9rem;text-decoration:none!important;background:transparent;transition:background .15s,border-color .15s}
+.promo-btn:hover{background:#1d1f23;border-color:#536471}
+.promo-card.pc-blue .promo-btn{border-color:rgba(29,155,240,.6)}
+.promo-card.pc-blue .promo-btn:hover{background:rgba(29,155,240,.14)}
+.promo-card.pc-tg .promo-ico{background:rgba(34,158,217,.14);border-color:rgba(34,158,217,.4)}
+.promo-card.pc-tg .promo-btn{border-color:rgba(34,158,217,.6)}
+.promo-card.pc-tg .promo-btn:hover{background:rgba(34,158,217,.15)}
+@media (max-width:760px){.promo-grid{grid-template-columns:1fr}.promo{padding:18px 12px 14px}.promo-card{gap:6px}}
+@media (max-width:420px){.promo-card{padding:14px 12px}}
+
 footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);text-align:center;font-size:.92rem}
 footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -304,6 +325,33 @@ html[dir=ltr] .fld select{background-position:right 10px center,right 16px cente
     </div>
   </section>
 
+  <section class="promo" id="promo" aria-labelledby="promoTitle">
+    <div class="promo-head">
+      <h2 id="promoTitle" data-i18n="promoT">أدوات وخدمات علاء</h2>
+      <span data-i18n="promoSub">أدوات وخدمات من قناة علاء</span>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card pc-blue">
+        <div class="promo-ico" aria-hidden="true">🧹</div>
+        <h3 data-i18n="pc1T">إضافة Alaadin X Cleaner</h3>
+        <p data-i18n="pc1D">احذف تغريداتك وردودك القديمة بضغطة زر لتنظيف حسابك وحمايته على X.</p>
+        <a class="promo-btn" href="https://chromewebstore.google.com/detail/hkhhcbkofclhdmcehnapdlnmdpacgpca" target="_blank" rel="noopener noreferrer" data-i18n="pc1B">تثبيت من متجر Chrome</a>
+      </div>
+      <div class="promo-card pc-tg">
+        <div class="promo-ico" aria-hidden="true">🎬</div>
+        <h3 data-i18n="pc2T">بوت ترجمة الفيديوهات بالذكاء الاصطناعي</h3>
+        <p data-i18n="pc2D">ترجم فيديوهات X وتيك توك ويوتيوب إلى العربية بترجمة احترافية خلال ثوانٍ.</p>
+        <a class="promo-btn" href="https://t.me/Agentvideo333bot" target="_blank" rel="noopener noreferrer" data-i18n="pc2B">جرّب البوت الآن</a>
+      </div>
+      <div class="promo-card">
+        <div class="promo-ico" aria-hidden="true">🛠️</div>
+        <h3 data-i18n="pc3T">بوتات وأدوات جاهزة لقناتك</h3>
+        <p data-i18n="pc3D">تحتاج نسخة جاهزة من بوت التحميل أو الترجمة أو أداة مخصصة لمشروعك؟</p>
+        <a class="promo-btn" href="https://t.me/Alaadin32" target="_blank" rel="noopener noreferrer" data-i18n="pc3B">تواصل عبر تيليجرام</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div data-i18n="madeBy">من إعداد</div>
     <div class="links">
@@ -352,6 +400,10 @@ var T = {
   r_inactive:"الحساب لم ينشر منذ فترة طويلة. النشر المنتظم يساعد على ظهور الحساب.",r_ratio:"عدد من تتابعهم أكبر بكثير من متابعيك، وهذا مؤشر قد يربطه البعض بالسلوك المزعج.",
   r_loweng:"التفاعل على المنشورات الأخيرة منخفض مقارنة بعدد المتابعين. جرّب محتوى أصلياً وأوقات نشر مناسبة.",tg_h:"نتيجة الفحص جاهزة 🔒",tg_b:"اشترك في قناة علاء على تيليجرام مجاناً لفتح نتيجة فحص @{u} فوراً",tg_btn:"اشترك في القناة @Alaadin32",tg_unlocking:"جاري فتح النتيجة...",tg_show:"أنا مشترك بالفعل — افتح الأداة",
   tg_cta_t:"تابع علاء على تيليجرام",tg_cta_s:"أخبار كرة القدم وترجمات حصرية على قناة @Alaadin32",tg_cta_b:"انضم للقناة",
+  promoT:"أدوات وخدمات علاء",promoSub:"أدوات وخدمات من قناة علاء",
+  pc1T:"إضافة Alaadin X Cleaner",pc1D:"احذف تغريداتك وردودك القديمة بضغطة زر لتنظيف حسابك وحمايته على X.",pc1B:"تثبيت من متجر Chrome",
+  pc2T:"بوت ترجمة الفيديوهات بالذكاء الاصطناعي",pc2D:"ترجم فيديوهات X وتيك توك ويوتيوب إلى العربية بترجمة احترافية خلال ثوانٍ.",pc2B:"جرّب البوت الآن",
+  pc3T:"بوتات وأدوات جاهزة لقناتك",pc3D:"تحتاج نسخة جاهزة من بوت التحميل أو الترجمة أو أداة مخصصة لمشروعك؟",pc3B:"تواصل عبر تيليجرام",
   ap_tg_h:"مولّد التماسات X مقفل 🔒",ap_tg_b:"اشترك في قناة علاء على تيليجرام @Alaadin32 مجاناً لاستخدام مولّد التماسات X",ap_tg_unlocking:"جاري فتح الأداة...",ap_tg_show:"أنا مشترك بالفعل — افتح الأداة",
   r_new:"الحساب جديد نسبياً؛ الحسابات الجديدة قد تحصل على وصول أقل في البداية."},
  en:{tabCheck:"🔍 Account Check",tabAppeal:"📝 X Appeal Generator",tabNew:"New",
@@ -389,6 +441,10 @@ var T = {
   r_loweng:"Engagement on recent posts is low relative to followers. Try original content and better posting times.",r_new:"The account is relatively new; new accounts can get less reach at first.",
   tg_h:"Your check result is ready 🔒",tg_b:"Subscribe to Alaa's Telegram channel for free to unlock @{u}'s result instantly",tg_btn:"Join @Alaadin32 on Telegram",tg_unlocking:"Unlocking result...",tg_show:"Already subscribed — Unlock tool",
   tg_cta_t:"Follow Alaa on Telegram",tg_cta_s:"Football news and exclusive translated videos on @Alaadin32",tg_cta_b:"Join the channel",
+  promoT:"Alaa's Tools & Services",promoSub:"Tools & services by Alaa",
+  pc1T:"Alaadin X Cleaner",pc1D:"Bulk-delete old tweets & replies in one click to keep your X account clean.",pc1B:"Install on Chrome Web Store",
+  pc2T:"AI Video Translation Bot",pc2D:"Translate X, TikTok & YouTube videos into Arabic with clean subtitles in seconds.",pc2B:"Try @Agentvideo333bot",
+  pc3T:"Ready-Made Bots & Custom Tools",pc3D:"Want your own copy of our Telegram bots or a custom tool for your channel?",pc3B:"Contact on Telegram",
   ap_tg_h:"X Appeal Generator is locked 🔒",ap_tg_b:"Subscribe to Alaa's Telegram channel @Alaadin32 for free to use the X Appeal Generator",ap_tg_unlocking:"Unlocking tool...",ap_tg_show:"Already subscribed — Unlock tool",}
 };
 var lang = "ar";
