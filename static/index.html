@@ -115,6 +115,47 @@ background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(34,158,217,.14),trans
 .tg-cta .btn-tg{width:auto;padding:10px 18px;font-size:.95rem;border-radius:999px;white-space:nowrap}
 @media (max-width:560px){.tg-cta{flex-wrap:wrap}.tg-cta .btn-tg{width:100%}}
 @media (max-width:400px){.tg-gate{padding:14px 6px}.tg-gate-card{padding:20px 14px 16px}.tg-gate-card h2{font-size:1.2rem}.btn-tg{font-size:.98rem;padding:13px 12px}.hero{padding-top:22px}}
+/* Tabs + Appeal generator */
+.tabs{display:flex;gap:6px;justify-content:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px;max-width:560px;margin:4px auto 6px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(29,155,240,.35)}
+.tab .new{font-size:.68rem;background:var(--green);color:#000;border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+.tab.active .new{background:#fff;color:var(--blue)}
+@media (max-width:480px){.tab{padding:9px 8px;font-size:.92rem}}
+.ap{padding:18px 0 10px}
+.ap-hero{text-align:center;padding:18px 0 14px}
+.ap-hero h1{font-size:clamp(1.6rem,4.2vw,2.3rem);margin:0 0 10px;font-weight:800;letter-spacing:-.5px}
+.ap-hero p{color:var(--muted);margin:0 auto;max-width:680px;font-size:1.02rem}
+.ap-form{margin-top:10px}
+.ap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:680px){.ap-grid{grid-template-columns:1fr}}
+.fld label{display:block;font-weight:700;margin-bottom:6px;font-size:.95rem}
+.fld label small{color:var(--muted);font-weight:600;margin-inline-start:4px}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:11px 13px;outline:0;transition:border-color .15s,box-shadow .15s}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.ap-out:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,155,240,.2)}
+.fld input[type=text]{direction:ltr;text-align:start}
+.fld input[type=date]{color-scheme:dark}
+.fld select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-size:6px 6px;background-repeat:no-repeat}
+html[dir=rtl] .fld select{background-position:left 16px center,left 10px center;padding-left:30px}
+html[dir=ltr] .fld select{background-position:right 10px center,right 16px center;padding-right:30px}
+.fld select option{background:#16181c;color:var(--text)}
+.fld textarea{resize:vertical;min-height:84px}
+.fld .help{color:var(--muted);font-size:.82rem;margin-top:4px}
+.ap-gen{margin-top:16px;display:flex;justify-content:center}
+.ap-gen .btn{min-width:240px;font-size:1.05rem;padding:13px 26px}
+.ap-result{margin-top:18px}
+.ap-result h3{margin:0 0 4px;font-size:1.1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ap-meta{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.ap-out{width:100%;min-height:300px;background:#0a0c0f;border:1px solid var(--line);border-radius:14px;color:#e7e9ea;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.95rem;line-height:1.65;padding:14px;outline:0;resize:vertical;direction:ltr;text-align:left;unicode-bidi:plaintext}
+.ap-edit{color:var(--muted);font-size:.82rem;margin-top:6px}
+.ap-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ap-actions .btn-ok{background:var(--green);color:#fff}
+.tips{margin-top:16px;border:1px solid rgba(255,212,0,.3);background:rgba(255,212,0,.05);border-radius:14px;padding:14px 16px}
+.tips h3{margin:0 0 6px;font-size:1rem;color:var(--amber)}
+.tips ul{margin:0;padding-inline-start:22px;color:#cfd3d6;font-size:.93rem}
+.tips li{margin:4px 0}
+.ap-disc{margin-top:14px;color:var(--muted);font-size:.85rem;border-top:1px dashed var(--line);padding-top:10px}
 </style>
 </head>
 <body>
@@ -124,6 +165,12 @@ background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(34,158,217,.14),trans
     <button class="lang" id="langBtn" type="button">English</button>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button class="tab active" id="tabCheck" type="button" role="tab" aria-selected="true" aria-controls="checkPanel" data-i18n="tabCheck">🔍 فحص الحساب</button>
+    <button class="tab" id="tabAppeal" type="button" role="tab" aria-selected="false" aria-controls="appealPanel" aria-pressed="false"><span data-i18n="tabAppeal">📝 مولّد التماسات X</span><span class="new" data-i18n="tabNew">جديد</span></button>
+  </nav>
+
+  <div id="checkPanel" role="tabpanel">
   <section class="hero">
     <h1 data-i18n="title">هل حسابك على X عليه قيود؟</h1>
     <p data-i18n="subtitle">افحص حالة الحساب وحظر البحث (Shadowban) وعلامة المحتوى الحساس ومستوى النشاط والتفاعل، باستخدام X API الرسمي.</p>
@@ -168,6 +215,77 @@ background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(34,158,217,.14),trans
     </div>
   </section>
 
+  </div>
+
+  <section class="ap" id="appealPanel" role="tabpanel" hidden>
+    <div class="ap-hero">
+      <h1 data-i18n="apTitle">مولّد التماسات X للحسابات الموقوفة</h1>
+      <p data-i18n="apSub">اختر سبب الإيقاف، واحصل على نص التماس إنجليزي مهذّب واحترافي جاهز للصق في نموذج X الرسمي. كل ضغطة على «صياغة نص مختلف» تعطيك نصاً جديداً غير مكرر.</p>
+    </div>
+    <div class="card ap-form">
+      <div class="ap-grid">
+        <div class="fld">
+          <label for="apUser"><span data-i18n="apUser">اسم الحساب</span> <small data-i18n="optional">(اختياري)</small></label>
+          <input id="apUser" type="text" maxlength="120" placeholder="@username" spellcheck="false" autocapitalize="off">
+          <div class="help" id="apPrefill" hidden></div>
+        </div>
+        <div class="fld">
+          <label for="apReason" data-i18n="apReason">سبب الإيقاف</label>
+          <select id="apReason">
+            <option value="mistaken" data-i18n="rs_mistaken">خطأ آلي / غير معروف</option>
+            <option value="evasion" data-i18n="rs_evasion">التهرب من الحظر</option>
+            <option value="spam" data-i18n="rs_spam">سبام أو نشاط آلي</option>
+            <option value="fan" data-i18n="rs_fan">حساب معجبين أو أخبار رياضية</option>
+            <option value="impersonation" data-i18n="rs_impersonation">انتحال شخصية</option>
+            <option value="unintentional" data-i18n="rs_unintentional">مخالفة غير مقصودة</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="apDate"><span data-i18n="apDate">تاريخ الإيقاف</span> <small data-i18n="optional">(اختياري)</small></label>
+          <input id="apDate" type="date">
+        </div>
+        <div class="fld">
+          <label for="apTone"><span data-i18n="apTone">نبرة الالتماس</span> <small data-i18n="optional">(اختياري)</small></label>
+          <select id="apTone">
+            <option value="formal" data-i18n="tn_formal">رسمي ومختصر</option>
+            <option value="polite" data-i18n="tn_polite">مهذّب ومفصّل</option>
+            <option value="human" data-i18n="tn_human">طلب مراجعة بشرية</option>
+          </select>
+        </div>
+      </div>
+      <div class="fld" style="margin-top:14px">
+        <label for="apNote"><span data-i18n="apNote">ملاحظة إضافية</span> <small data-i18n="optional">(اختياري)</small></label>
+        <textarea id="apNote" maxlength="400" data-i18n-ph="apNotePh" placeholder="مثال: الحساب عمره 8 سنوات، أو اكتب أي تفاصيل تهمك بالإنجليزية"></textarea>
+        <div class="help" data-i18n="apNoteHelp">يفضّل كتابتها بالإنجليزية لأنها تُدرج كما هي داخل نص الالتماس.</div>
+      </div>
+      <div class="ap-gen"><button class="btn btn-primary" id="apGen" type="button" data-i18n="apGen">✍️ صياغة الالتماس</button></div>
+    </div>
+
+    <div class="card ap-result" id="apResult" hidden>
+      <h3><span data-i18n="apOutTitle">نص الالتماس (بالإنجليزية)</span> <span class="badge" id="apCount"></span></h3>
+      <div class="ap-meta" id="apMeta"></div>
+      <textarea class="ap-out" id="apText" dir="ltr" spellcheck="false" aria-label="Appeal text"></textarea>
+      <div class="ap-edit" data-i18n="apEdit">يمكنك تعديل النص كما تريد قبل النسخ.</div>
+      <div class="ap-actions">
+        <button class="btn btn-primary" id="apCopy" type="button" data-i18n="apCopy">📋 نسخ النص</button>
+        <button class="btn btn-ghost" id="apAgain" type="button" data-i18n="apAgain">🔄 صياغة نص مختلف</button>
+        <a class="btn btn-ghost" id="apForm" href="https://help.x.com/en/forms/account-access/appeals" target="_blank" rel="noopener" data-i18n="apForm">🔗 فتح نموذج الالتماس الرسمي في X</a>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3 data-i18n="tipsT">💡 نصائح مهمة قبل الإرسال</h3>
+      <ul>
+        <li data-i18n="tip1">أرسل الالتماس وأنت مسجّل الدخول بالحساب الموقوف، أو من البريد الإلكتروني المرتبط به.</li>
+        <li data-i18n="tip2">لا ترسل عدة التماسات في نفس اليوم؛ الإرسال المتكرر قد يؤخر المراجعة.</li>
+        <li data-i18n="tip3">إذا وصلك رد آلي بالرفض، انتظر 48 ساعة على الأقل قبل المتابعة، واستخدم صياغة مختلفة في كل مرة.</li>
+        <li data-i18n="tip4">كن صادقاً ومهذباً، ولا تذكر أي معلومة غير صحيحة.</li>
+        <li data-i18n="tip5">احتفظ بنسخة من كل التماس أرسلته وتاريخ إرساله.</li>
+      </ul>
+    </div>
+    <p class="ap-disc" data-i18n="apDisc">تنبيه: هذه الأداة تساعدك فقط في صياغة نص الالتماس، والقرار النهائي يعود لفريق الدعم في X وحده. الموقع غير تابع لشركة X.</p>
+  </section>
+
   <footer>
     <div data-i18n="madeBy">من إعداد</div>
     <div class="links">
@@ -182,7 +300,16 @@ background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(34,158,217,.14),trans
 (function(){
 "use strict";
 var T = {
- ar:{brand:"فحص حسابات X",title:"هل حسابك على X عليه قيود؟",subtitle:"افحص حالة الحساب وحظر البحث (Shadowban) وعلامة المحتوى الحساس ومستوى النشاط والتفاعل، باستخدام X API الرسمي.",
+ ar:{tabCheck:"🔍 فحص الحساب",tabAppeal:"📝 مولّد التماسات X",tabNew:"جديد",
+  apTitle:"مولّد التماسات X للحسابات الموقوفة",apSub:"اختر سبب الإيقاف، واحصل على نص التماس إنجليزي مهذّب واحترافي جاهز للصق في نموذج X الرسمي. كل ضغطة على «صياغة نص مختلف» تعطيك نصاً جديداً غير مكرر.",
+  apUser:"اسم الحساب",optional:"(اختياري)",apReason:"سبب الإيقاف",apDate:"تاريخ الإيقاف",apTone:"نبرة الالتماس",apNote:"ملاحظة إضافية",
+  apNotePh:"مثال: الحساب عمره 8 سنوات، أو اكتب أي تفاصيل تهمك بالإنجليزية",apNoteHelp:"يفضّل كتابتها بالإنجليزية لأنها تُدرج كما هي داخل نص الالتماس.",
+  rs_mistaken:"خطأ آلي / غير معروف",rs_evasion:"التهرب من الحظر",rs_spam:"سبام أو نشاط آلي",rs_fan:"حساب معجبين أو أخبار رياضية",rs_impersonation:"انتحال شخصية",rs_unintentional:"مخالفة غير مقصودة",
+  tn_formal:"رسمي ومختصر",tn_polite:"مهذّب ومفصّل",tn_human:"طلب مراجعة بشرية",
+  apGen:"✍️ صياغة الالتماس",apOutTitle:"نص الالتماس (بالإنجليزية)",apEdit:"يمكنك تعديل النص كما تريد قبل النسخ.",apCopy:"📋 نسخ النص",apCopied:"✓ تم النسخ",apAgain:"🔄 صياغة نص مختلف",apForm:"🔗 فتح نموذج الالتماس الرسمي في X",
+  apMeta:"السبب: {r} · النبرة: {t}",apCount:"الصياغة رقم {n}",apPrefilled:"تم تعبئة الحساب @{u} من خانة الفحص.",apBadUser:"اسم الحساب غير صحيح. اكتب @username أو اترك الخانة فارغة.",
+  tipsT:"💡 نصائح مهمة قبل الإرسال",tip1:"أرسل الالتماس وأنت مسجّل الدخول بالحساب الموقوف، أو من البريد الإلكتروني المرتبط به.",tip2:"لا ترسل عدة التماسات في نفس اليوم؛ الإرسال المتكرر قد يؤخر المراجعة.",tip3:"إذا وصلك رد آلي بالرفض، انتظر 48 ساعة على الأقل قبل المتابعة، واستخدم صياغة مختلفة في كل مرة.",tip4:"كن صادقاً ومهذباً، ولا تذكر أي معلومة غير صحيحة.",tip5:"احتفظ بنسخة من كل التماس أرسلته وتاريخ إرساله.",
+  apDisc:"تنبيه: هذه الأداة تساعدك فقط في صياغة نص الالتماس، والقرار النهائي يعود لفريق الدعم في X وحده. الموقع غير تابع لشركة X.",brand:"فحص حسابات X",title:"هل حسابك على X عليه قيود؟",subtitle:"افحص حالة الحساب وحظر البحث (Shadowban) وعلامة المحتوى الحساس ومستوى النشاط والتفاعل، باستخدام X API الرسمي.",
   check:"فحص الحساب",hint:"يدعم: @username أو username أو رابط الحساب. النتائج تُحفظ 30 دقيقة لتوفير الرصيد.",ph:"username أو رابط x.com/username",
   recs:"التوصيات",share:"شارك النتيجة على X",copy:"نسخ التقرير",openX:"فتح الحساب على X",copied:"تم نسخ التقرير ✓",
   note:"ملاحظة: الفحص يعتمد على X API الرسمي (v2). فحص اقتراحات البحث وإخفاء الردود (Reply Deboosting) غير متاح عبر واجهة X الرسمية، لذلك لا يشمله هذا الموقع. النتائج تُحفظ مؤقتاً لمدة 30 دقيقة، وحظر البحث لا يمكن اختباره إلا إذا نشر الحساب منشوراً عاماً خلال آخر 7 أيام.",
@@ -208,7 +335,16 @@ var T = {
   r_loweng:"التفاعل على المنشورات الأخيرة منخفض مقارنة بعدد المتابعين. جرّب محتوى أصلياً وأوقات نشر مناسبة.",tg_h:"نتيجة الفحص جاهزة 🔒",tg_b:"اشترك في قناة علاء على تيليجرام مجاناً لفتح نتيجة فحص @{u} فوراً",tg_btn:"اشترك في القناة @Alaadin32",tg_unlocking:"جاري فتح النتيجة...",tg_show:"تم الاشتراك — اعرض النتيجة",
   tg_cta_t:"تابع علاء على تيليجرام",tg_cta_s:"أخبار كرة القدم وترجمات حصرية على قناة @Alaadin32",tg_cta_b:"انضم للقناة",
   r_new:"الحساب جديد نسبياً؛ الحسابات الجديدة قد تحصل على وصول أقل في البداية."},
- en:{brand:"X Account Check",title:"Is your X account restricted?",subtitle:"Check account status, Search Ban (shadowban), sensitive-content flags and activity & engagement health, using the official X API.",
+ en:{tabCheck:"🔍 Account Check",tabAppeal:"📝 X Appeal Generator",tabNew:"New",
+  apTitle:"X Appeal Generator for Suspended Accounts",apSub:"Pick the suspension reason and get a polite, professional English appeal ready to paste into X's official form. Each click on \"Generate a different text\" gives you a new, non-repeated version.",
+  apUser:"Account username",optional:"(optional)",apReason:"Suspension reason",apDate:"Suspension date",apTone:"Appeal tone",apNote:"Additional note",
+  apNotePh:"e.g. The account is 8 years old, or any detail you want included (in English)",apNoteHelp:"Write it in English; it is inserted as-is into the appeal.",
+  rs_mistaken:"Automated mistake / unknown",rs_evasion:"Ban evasion",rs_spam:"Spam or automated activity",rs_fan:"Fan / sports news account",rs_impersonation:"Impersonation",rs_unintentional:"Unintentional violation",
+  tn_formal:"Formal & brief",tn_polite:"Polite & detailed",tn_human:"Request human review",
+  apGen:"✍️ Generate appeal",apOutTitle:"Appeal text (English)",apEdit:"You can edit the text before copying.",apCopy:"📋 Copy text",apCopied:"✓ Copied",apAgain:"🔄 Generate a different text",apForm:"🔗 Open X's official appeal form",
+  apMeta:"Reason: {r} · Tone: {t}",apCount:"Version #{n}",apPrefilled:"Filled in @{u} from the account check.",apBadUser:"Invalid username. Enter @username or leave it empty.",
+  tipsT:"💡 Tips before submitting",tip1:"Submit the appeal while logged in to the suspended account, or from the email address linked to it.",tip2:"Don't send several appeals on the same day; repeated submissions can delay the review.",tip3:"If you get an automated rejection, wait at least 48 hours before following up, and use different wording each time.",tip4:"Be honest and polite, and don't include anything untrue.",tip5:"Keep a copy of every appeal you send and the date you sent it.",
+  apDisc:"Note: this tool only helps you write an appeal. The final decision belongs solely to X Support. This site is not affiliated with X.",brand:"X Account Check",title:"Is your X account restricted?",subtitle:"Check account status, Search Ban (shadowban), sensitive-content flags and activity & engagement health, using the official X API.",
   check:"Check account",hint:"Works with @username, username or a profile link. Results are cached for 30 minutes to save credits.",ph:"username or x.com/username link",
   recs:"Recommendations",share:"Share result on X",copy:"Copy report",openX:"Open profile on X",copied:"Report copied ✓",
   note:"Note: checks use the official X API (v2). Search-suggestion bans and reply deboosting aren't exposed by X's official API, so this site can't test them. Results are cached for 30 minutes, and Search Ban can only be tested if the account posted publicly in the last 7 days.",
@@ -247,7 +383,10 @@ function fmtAge(d){ if (d === null || d === undefined) return "—"; if (d >= 36
 function applyLang(){
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var nodes = document.querySelectorAll("[data-i18n]"); for (var i=0;i<nodes.length;i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
-  $("q").placeholder = t("ph"); $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  $("q").placeholder = t("ph"); $("apNote").placeholder = t("apNotePh");
+  if (!$("apResult").hidden) apUpdateMeta();
+  if (!$("apCopy").classList.contains("btn-ok")) $("apCopy").textContent = t("apCopy");
+  if ($("apUser").value && !$("apPrefill").hidden) apPrefill(); $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
   document.title = lang === "ar" ? "فحص حسابات X — Alaadin X Check" : "X Account Check — Alaadin X Check";
   if ($("msg").dataset.code) showMsg($("msg").dataset.code, $("msg").dataset.kind, null, true);
   if (last) render(last);
@@ -448,6 +587,205 @@ $("tgGateBtn").addEventListener("click", function(){
 });
 $("tgShowBtn").addEventListener("click", function(){ hideGate(true); });
 
+
+/* ---- Tabs ---- */
+var APPEAL_FORM_URL = "https://help.x.com/en/forms/account-access/appeals";
+function showTab(name, push){
+  var appeal = name === "appeal";
+  $("checkPanel").hidden = appeal; $("appealPanel").hidden = !appeal;
+  $("tabCheck").classList.toggle("active", !appeal); $("tabAppeal").classList.toggle("active", appeal);
+  $("tabCheck").setAttribute("aria-selected", appeal ? "false" : "true"); $("tabAppeal").setAttribute("aria-selected", appeal ? "true" : "false");
+  if (appeal) apPrefill();
+  if (push) { try { history.replaceState(null, "", appeal ? "#appeal" : location.pathname + location.search); } catch(e){} }
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+$("tabCheck").addEventListener("click", function(){ showTab("check", true); });
+$("tabAppeal").addEventListener("click", function(){ showTab("appeal", true); });
+
+/* ---- Appeal generator (client-side, no API) ---- */
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+var AP = {
+ greet: ["Hello X Support team,", "Dear X Support,", "Hello,", "To whom it may concern,", "Dear Trust and Safety team,", "Hi X Support,", "Greetings,"],
+ intro: [
+  "I am writing to appeal the suspension of my X account{acct}{date}.",
+  "I would like to respectfully appeal the suspension of my account{acct}{date}.",
+  "My X account{acct} was suspended{date}, and I am writing to ask for this decision to be reviewed.",
+  "I am reaching out regarding the suspension of my account{acct}{date}.",
+  "I recently found that my X account{acct} had been suspended{date}, and I would like to request a review.",
+  "This message is an appeal concerning my X account{acct}, which was suspended{date}.",
+  "I am contacting you to ask for a reconsideration of the suspension placed on my account{acct}{date}."
+ ],
+ body: {
+  mistaken: [
+   "As far as I know, I have not violated the X Rules, and I am not sure what caused the suspension. It is possible that it was the result of an automated error.",
+   "I do not know the exact reason for this action, and I have always tried to use X in line with its rules. I believe the suspension may have been applied by mistake.",
+   "To my knowledge, my account was used normally and did not break any rules. If an automated system flagged it incorrectly, I kindly ask that this be corrected.",
+   "I have not received a clear explanation for the suspension. I would appreciate it if you could review the account and let me know if there is anything I should address.",
+   "I believe this may be a misunderstanding or an automated mistake. My intention has always been to use X responsibly and respectfully.",
+   "If my account was flagged in error, I would be grateful for a second look. I have read the X Rules and I am committed to following them."
+  ],
+  evasion: [
+   "I understand that the suspension may be related to ban evasion. I am the owner of this account, and I would like to ask for a fair review of the decision.",
+   "I respect X's rules on account integrity and ban evasion. If my account was linked to another suspended account by mistake, I kindly ask that this be reconsidered.",
+   "I believe there may have been a misunderstanding regarding the reason for this suspension. I am asking for the opportunity to have the account reviewed.",
+   "I take X's policies seriously, including those about avoiding enforcement actions. I would be grateful if a member of your team could look into my case.",
+   "If this suspension was based on an automated association that is incorrect, I respectfully ask for it to be reviewed.",
+   "I would like to understand the reason behind this decision and to have my account reconsidered. I am committed to complying with X's rules."
+  ],
+  spam: [
+   "I understand the suspension may be related to spam or automated activity. I did not intend to spam or manipulate the platform in any way.",
+   "My account is used to share content and interact with others, and it was never my intention to engage in spam or platform manipulation.",
+   "If some of my activity appeared automated or repetitive, that was not my intention. I have reviewed the X Rules on platform manipulation and will follow them carefully.",
+   "I believe my account may have been flagged as spam by mistake. I use it as a genuine user and I respect the rules against spam.",
+   "I take responsibility for making sure my activity follows X's rules, and I will avoid anything that could be seen as spam or inauthentic behavior.",
+   "I did not mean to cause any disruption on the platform. If my posting or engagement was misread as spam, I kindly ask for a review."
+  ],
+  fan: [
+   "My account is a fan and news account that shares updates, commentary and discussion about sports and the teams I follow.",
+   "I run this account to share sports news, match updates and my own commentary with other fans.",
+   "This is a fan account dedicated to following and discussing sports. I always aim to credit sources and respect the rules.",
+   "The account shares news and commentary for fans. I do not intend to mislead anyone, and I am happy to make it clear in the profile that it is a fan or news account.",
+   "I use my account to post about football and other sports, including news, opinions and translated content for followers.",
+   "My account is a community account for sports fans. I respect copyright and X's rules, and I am willing to adjust my content if anything is not compliant."
+  ],
+  impersonation: [
+   "I understand the suspension may be related to impersonation. It was never my intention to mislead anyone about who I am.",
+   "If my profile could be confused with another person or account, I am willing to update my name, bio and profile picture to make it clear who runs the account.",
+   "I did not intend to impersonate anyone. I am happy to add a clear note to my profile, such as \"fan account\" or \"parody\", if that helps avoid confusion.",
+   "I respect X's rules against impersonation. If anything on my profile was unclear, I will correct it so that the account is not mistaken for someone else.",
+   "I believe this may be a misunderstanding. My account does not aim to pretend to be another person, and I am willing to make any changes needed.",
+   "If the account was flagged for impersonation, I kindly ask for guidance on what to change, and I will gladly make those changes."
+  ],
+  unintentional: [
+   "If I broke a rule, it was unintentional. I have reviewed the X Rules and I understand what is expected of me.",
+   "I apologize if any of my activity violated X's rules. It was not my intention, and I will be more careful in the future.",
+   "I take responsibility for my activity on X. If I made a mistake, I am sorry, and I am committed to following the rules going forward.",
+   "I did not mean to violate any policy. I have taken the time to read the X Rules again and I will make sure my account complies with them.",
+   "Any violation on my part was a genuine mistake. I respect the rules of the platform and I would appreciate a chance to continue using my account properly.",
+   "I regret any issue my account may have caused. I have learned from this and I will follow X's rules carefully."
+  ]
+ },
+ detail: [
+  "This account means a lot to me, and I would be grateful for the chance to use it again.",
+  "I have used X to connect with friends and follow the topics and communities I care about.",
+  "I value being part of the X community and I want to continue using the platform in a positive way.",
+  "Losing access to my account has been difficult, and I hope you will consider my request.",
+  "I am happy to provide any additional information that may help with the review.",
+  "I understand that reviewing appeals takes time, and I appreciate your consideration."
+ ],
+ tone: {
+  formal: [
+   "I respectfully request that the suspension be reviewed and that my account be reinstated.",
+   "I kindly ask for a review of this decision and for access to my account to be restored.",
+   "Please review my account and consider lifting the suspension."
+  ],
+  polite: [
+   "I would be very grateful if you could take another look at my account and consider restoring it. Thank you for your understanding and patience.",
+   "I sincerely hope you will reconsider this decision. I truly appreciate your time and any help you can offer.",
+   "I kindly ask you to review my account once more. I would be very thankful if it could be reinstated."
+  ],
+  human: [
+   "I kindly ask that a member of your team personally review my account, in case the suspension was the result of an automated decision.",
+   "If possible, I would appreciate it if a human reviewer could look at my account and reconsider the suspension.",
+   "I respectfully request a manual review of my account by a member of the support team."
+  ]
+ },
+ close: ["Thank you for your time and consideration.", "Thank you for reviewing my appeal.", "I appreciate your time and assistance.", "Thank you for your help.", "Thank you for looking into this matter.", "Many thanks for your consideration."],
+ sign: ["Sincerely,", "Best regards,", "Kind regards,", "Respectfully,", "Thank you,"]
+};
+var AP_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var apSeen = {}, apCount = 0, apLastKey = "";
+
+function apCleanUser(v){
+  v = String(v || "").trim();
+  var m = v.match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})(?:[\/?#].*)?$/i);
+  if (m) v = m[1]; else v = v.replace(/^@+/, "");
+  return /^[A-Za-z0-9_]{1,15}$/.test(v) ? v : (v ? null : "");
+}
+function apFmtDate(v){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return "";
+  var mo = parseInt(m[2], 10), d = parseInt(m[3], 10); if (mo < 1 || mo > 12) return "";
+  return AP_MONTHS[mo - 1] + " " + d + ", " + m[1];
+}
+function apInputs(){
+  var reason = $("apReason").value, tone = $("apTone").value;
+  if (!AP.body[reason]) reason = "mistaken";
+  if (!AP.tone[tone]) tone = "formal";
+  return {user: apCleanUser($("apUser").value), reason: reason, tone: tone, date: apFmtDate($("apDate").value), note: $("apNote").value.trim()};
+}
+function apBuild(inp, idx){
+  var user = inp.user || "";
+  var acct = user ? pick([" (@" + user + ")", " @" + user, ""]) : "";
+  var date = inp.date ? " on " + inp.date : "";
+  var intro = pick(AP.intro).replace("{acct}", acct).replace("{date}", date);
+  if (user && intro.indexOf("@" + user) < 0 && Math.random() < 0.6) intro += " " + pick(["The account is @" + user + ".", "My username is @" + user + ".", "Account: @" + user + "."]);
+  else if (inp.date && intro.indexOf(inp.date) < 0) intro += " The suspension happened on " + inp.date + ".";
+  var body = AP.body[inp.reason][idx.body];
+  var paras = [intro + " " + body];
+  var toneLine = pick(AP.tone[inp.tone]);
+  if (inp.tone === "polite") {
+    paras.push(pick(AP.detail) + (inp.note ? " " + inp.note : ""));
+    paras.push(toneLine);
+  } else if (inp.tone === "human") {
+    if (inp.note) paras.push(inp.note);
+    else if (Math.random() < 0.5) paras.push(pick(AP.detail));
+    paras.push(toneLine);
+  } else {
+    if (inp.note) paras.push(inp.note);
+    paras.push(toneLine);
+  }
+  var lines = [pick(AP.greet), ""].concat(paras.join("\n\n").split("\n"), ["", pick(AP.close), "", pick(AP.sign)]);
+  if (user) lines.push("@" + user);
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+function apGenerate(scroll){
+  var inp = apInputs();
+  if (inp.user === null) { toast(t("apBadUser")); $("apUser").focus(); return; }
+  var key = [inp.reason, inp.tone, inp.user, inp.date, inp.note].join("|");
+  if (key !== apLastKey) { apCount = 0; apLastKey = key; }
+  var n = AP.body[inp.reason].length;
+  var bag = apSeen[key];
+  if (!bag || !bag.length) bag = apSeen[key] = shuffle(Array.from({length: n}, function(_, i){ return i; }));
+  var text = "", tries = 0, prev = $("apText").value;
+  do { var idx = {body: bag[0]}; text = apBuild(inp, idx); tries++; if (text === prev && tries < 6) continue; break; } while (true);
+  bag.shift();
+  apCount++;
+  $("apText").value = text;
+  $("apResult").hidden = false;
+  $("apCopy").classList.remove("btn-ok"); $("apCopy").textContent = t("apCopy");
+  apUpdateMeta(inp);
+  if (scroll) { try { $("apResult").scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){} }
+}
+function apUpdateMeta(inp){
+  inp = inp || apInputs();
+  var rs = {mistaken:"rs_mistaken", evasion:"rs_evasion", spam:"rs_spam", fan:"rs_fan", impersonation:"rs_impersonation", unintentional:"rs_unintentional"}[inp.reason];
+  var tn = {formal:"tn_formal", polite:"tn_polite", human:"tn_human"}[inp.tone];
+  $("apMeta").textContent = t("apMeta").replace("{r}", t(rs)).replace("{t}", t(tn));
+  $("apCount").textContent = apCount ? t("apCount").replace("{n}", apCount) : "";
+}
+function apPrefill(){
+  var help = $("apPrefill");
+  var u = "";
+  if (last) { var p = last.profile; u = (p && p.username) ? p.username : (last.username || ""); }
+  if (!u) u = apCleanUser($("q").value) || "";
+  if (u && !$("apUser").value.trim()) $("apUser").value = "@" + u;
+  if (u) { help.hidden = false; help.textContent = t("apPrefilled").replace("{u}", u); } else help.hidden = true;
+}
+$("apGen").addEventListener("click", function(){ apGenerate(true); });
+$("apAgain").addEventListener("click", function(){ apGenerate(false); });
+$("apUser").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); apGenerate(true); } });
+var apCopyTimer = null;
+$("apCopy").addEventListener("click", function(){
+  var txt = $("apText").value; if (!txt) return;
+  function done(){ var b = $("apCopy"); b.textContent = t("apCopied"); b.classList.add("btn-ok"); toast(t("apCopied")); clearTimeout(apCopyTimer); apCopyTimer = setTimeout(function(){ b.textContent = t("apCopy"); b.classList.remove("btn-ok"); }, 2200); }
+  function fb(){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); done(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+});
+
+if (location.hash === "#appeal") showTab("appeal", false);
+window.addEventListener("hashchange", function(){ showTab(location.hash === "#appeal" ? "appeal" : "check", false); });
 applyLang();
 })();
 </script>

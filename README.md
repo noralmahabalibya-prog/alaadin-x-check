@@ -8,6 +8,11 @@ Public X Account Health & Search Ban checker (Arabic-first, English toggle), bui
 - `GET /healthz` — health check (`api_configured` shows whether the key is set)
 - `GET /api/check?username=<handle>` — accepts `@user`, `user`, or an `x.com/user` / `twitter.com/user` link
 
+## X Appeal Generator (مولّد التماسات X)
+A second tab (`/#appeal`) that writes polite English appeal texts for suspended accounts, fully in the browser (no API calls, no cost).
+Choose the suspension reason (mistaken/automated, ban evasion, spam/platform manipulation, fan or sports-news account, impersonation, unintentional violation), optionally add the username, suspension date, tone (formal & brief / polite & detailed / request human review) and a note.
+Each click on "Generate a different text" produces a new, non-repeated wording. Includes one-click copy and a link to X's official appeal form.
+
 ## Environment variables
 | Name | Required | Default | Purpose |
 |---|---|---|---|
