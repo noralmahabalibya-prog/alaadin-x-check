@@ -106,6 +106,8 @@ background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(34,158,217,.14),trans
 .tg-unlocking .spin{display:inline-block;width:16px;height:16px}
 .tg-show{margin-top:12px;width:100%;background:transparent;color:var(--text);border:1px solid #229ED9;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
 .tg-show:hover{background:rgba(34,158,217,.15)}
+.gate-wrap.locked #apGatedContent{filter:blur(8px);pointer-events:none;user-select:none;-webkit-user-select:none;max-height:640px;overflow:hidden;transition:filter .45s}
+#apGatedContent{transition:filter .45s}
 .tg-cta{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid rgba(34,158,217,.35);background:linear-gradient(135deg,rgba(34,158,217,.14),rgba(34,158,217,.04))}
 .tg-cta-ico{width:44px;height:44px;flex:none;border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9);display:grid;place-items:center}
 .tg-cta-ico svg{width:24px;height:24px;fill:#fff}
@@ -218,6 +220,8 @@ html[dir=ltr] .fld select{background-position:right 10px center,right 16px cente
   </div>
 
   <section class="ap" id="appealPanel" role="tabpanel" hidden>
+    <div class="gate-wrap" id="apGateWrap">
+    <div id="apGatedContent">
     <div class="ap-hero">
       <h1 data-i18n="apTitle">مولّد التماسات X للحسابات الموقوفة</h1>
       <p data-i18n="apSub">اختر سبب الإيقاف، واحصل على نص التماس إنجليزي مهذّب واحترافي جاهز للصق في نموذج X الرسمي. كل ضغطة على «صياغة نص مختلف» تعطيك نصاً جديداً غير مكرر.</p>
@@ -284,6 +288,18 @@ html[dir=ltr] .fld select{background-position:right 10px center,right 16px cente
       </ul>
     </div>
     <p class="ap-disc" data-i18n="apDisc">تنبيه: هذه الأداة تساعدك فقط في صياغة نص الالتماس، والقرار النهائي يعود لفريق الدعم في X وحده. الموقع غير تابع لشركة X.</p>
+    </div>
+    <div class="tg-gate" id="apTgGate" hidden role="dialog" aria-modal="true" aria-labelledby="apTgGateTitle">
+      <div class="tg-gate-card">
+        <div class="tg-lock" aria-hidden="true">&#128274;</div>
+        <h2 id="apTgGateTitle"></h2>
+        <p id="apTgGateBody"></p>
+        <a class="btn-tg" id="apTgGateBtn" href="https://t.me/Alaadin32" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></svg><span id="apTgGateBtnTxt"></span></a>
+        <div class="tg-unlocking" id="apTgUnlocking" hidden><span class="spin"></span><span id="apTgUnlockingTxt"></span></div>
+        <button class="tg-show" id="apTgShowBtn" type="button" hidden></button>
+      </div>
+    </div>
+    </div>
   </section>
 
   <footer>
@@ -334,6 +350,7 @@ var T = {
   r_inactive:"الحساب لم ينشر منذ فترة طويلة. النشر المنتظم يساعد على ظهور الحساب.",r_ratio:"عدد من تتابعهم أكبر بكثير من متابعيك، وهذا مؤشر قد يربطه البعض بالسلوك المزعج.",
   r_loweng:"التفاعل على المنشورات الأخيرة منخفض مقارنة بعدد المتابعين. جرّب محتوى أصلياً وأوقات نشر مناسبة.",tg_h:"نتيجة الفحص جاهزة 🔒",tg_b:"اشترك في قناة علاء على تيليجرام مجاناً لفتح نتيجة فحص @{u} فوراً",tg_btn:"اشترك في القناة @Alaadin32",tg_unlocking:"جاري فتح النتيجة...",tg_show:"تم الاشتراك — اعرض النتيجة",
   tg_cta_t:"تابع علاء على تيليجرام",tg_cta_s:"أخبار كرة القدم وترجمات حصرية على قناة @Alaadin32",tg_cta_b:"انضم للقناة",
+  ap_tg_h:"مولّد التماسات X مقفل 🔒",ap_tg_b:"اشترك في قناة علاء على تيليجرام @Alaadin32 مجاناً لاستخدام مولّد التماسات X",ap_tg_unlocking:"جاري فتح الأداة...",ap_tg_show:"تم الاشتراك — افتح الأداة",
   r_new:"الحساب جديد نسبياً؛ الحسابات الجديدة قد تحصل على وصول أقل في البداية."},
  en:{tabCheck:"🔍 Account Check",tabAppeal:"📝 X Appeal Generator",tabNew:"New",
   apTitle:"X Appeal Generator for Suspended Accounts",apSub:"Pick the suspension reason and get a polite, professional English appeal ready to paste into X's official form. Each click on \"Generate a different text\" gives you a new, non-repeated version.",
@@ -369,7 +386,8 @@ var T = {
   r_inactive:"The account hasn't posted in a long time. Regular posting helps visibility.",r_ratio:"Following far exceeds followers, a pattern sometimes associated with spammy behaviour.",
   r_loweng:"Engagement on recent posts is low relative to followers. Try original content and better posting times.",r_new:"The account is relatively new; new accounts can get less reach at first.",
   tg_h:"Your check result is ready 🔒",tg_b:"Subscribe to Alaa's Telegram channel for free to unlock @{u}'s result instantly",tg_btn:"Join @Alaadin32 on Telegram",tg_unlocking:"Unlocking result...",tg_show:"Subscribed — Show Result",
-  tg_cta_t:"Follow Alaa on Telegram",tg_cta_s:"Football news and exclusive translated videos on @Alaadin32",tg_cta_b:"Join the channel",}
+  tg_cta_t:"Follow Alaa on Telegram",tg_cta_s:"Football news and exclusive translated videos on @Alaadin32",tg_cta_b:"Join the channel",
+  ap_tg_h:"X Appeal Generator is locked 🔒",ap_tg_b:"Subscribe to Alaa's Telegram channel @Alaadin32 for free to use the X Appeal Generator",ap_tg_unlocking:"Unlocking tool...",ap_tg_show:"Subscribed — Unlock tool",}
 };
 var lang = "ar";
 try { var saved = localStorage.getItem("axc_lang"); if (saved === "en" || saved === "ar") lang = saved; } catch(e){}
@@ -391,6 +409,7 @@ function applyLang(){
   if ($("msg").dataset.code) showMsg($("msg").dataset.code, $("msg").dataset.kind, null, true);
   if (last) render(last);
   updateGateTexts();
+  updateAppealGateTexts();
 }
 $("langBtn").addEventListener("click", function(){ lang = lang === "ar" ? "en" : "ar"; try{ localStorage.setItem("axc_lang", lang);}catch(e){} applyLang(); });
 
@@ -577,8 +596,47 @@ function hideGate(save){
   $("tgGate").hidden = true;
   $("tgUnlocking").hidden = true; $("tgShowBtn").hidden = true;
   $("tgCta").hidden = !last;
+  if (save && typeof hideAppealGate === "function") hideAppealGate();
 }
-function applyGate(){ if (tgUnlocked()) hideGate(false); else showGate(); }
+function applyGate(){ if (tgUnlocked()) hideGate(false); else showGate(); applyAppealGate(); }
+/* ---- Same @Alaadin32 gate for the Appeal Generator (shared unlock key) ---- */
+var apGateClicked = false, apGateTimer = null;
+function updateAppealGateTexts(){
+  $("apTgGateTitle").textContent = t("ap_tg_h");
+  $("apTgGateBody").textContent = t("ap_tg_b");
+  $("apTgGateBtnTxt").textContent = t("tg_btn");
+  $("apTgUnlockingTxt").textContent = t("ap_tg_unlocking");
+  $("apTgShowBtn").textContent = t("ap_tg_show");
+}
+function showAppealGate(){
+  apGateClicked = false; clearTimeout(apGateTimer);
+  $("apGateWrap").classList.add("locked");
+  $("apGatedContent").setAttribute("aria-hidden", "true");
+  $("apTgGate").hidden = false;
+  $("apTgUnlocking").hidden = true; $("apTgShowBtn").hidden = true;
+  updateAppealGateTexts();
+}
+function hideAppealGate(){
+  clearTimeout(apGateTimer);
+  $("apGateWrap").classList.remove("locked");
+  $("apGatedContent").removeAttribute("aria-hidden");
+  $("apTgGate").hidden = true;
+  $("apTgUnlocking").hidden = true; $("apTgShowBtn").hidden = true;
+}
+function applyAppealGate(){ if (tgUnlocked()) hideAppealGate(); else showAppealGate(); }
+function appealUnlock(){
+  hideAppealGate();
+  hideGate(true); /* unlocks the checker too and saves the shared flag */
+  $("tgCta").hidden = !last;
+}
+$("apTgGateBtn").addEventListener("click", function(){
+  if (apGateClicked) return;
+  apGateClicked = true;
+  $("apTgUnlocking").hidden = false; $("apTgShowBtn").hidden = false;
+  apGateTimer = setTimeout(appealUnlock, 2500);
+});
+$("apTgShowBtn").addEventListener("click", appealUnlock);
+window.addEventListener("storage", function(e){ if (e.key === TG_KEY) { applyGate(); } });
 $("tgGateBtn").addEventListener("click", function(){
   if (gateClicked) return;
   gateClicked = true;
@@ -595,7 +653,7 @@ function showTab(name, push){
   $("checkPanel").hidden = appeal; $("appealPanel").hidden = !appeal;
   $("tabCheck").classList.toggle("active", !appeal); $("tabAppeal").classList.toggle("active", appeal);
   $("tabCheck").setAttribute("aria-selected", appeal ? "false" : "true"); $("tabAppeal").setAttribute("aria-selected", appeal ? "true" : "false");
-  if (appeal) apPrefill();
+  if (appeal) { apPrefill(); applyAppealGate(); }
   if (push) { try { history.replaceState(null, "", appeal ? "#appeal" : location.pathname + location.search); } catch(e){} }
   window.scrollTo({top: 0, behavior: "smooth"});
 }
@@ -741,6 +799,7 @@ function apBuild(inp, idx){
   return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 function apGenerate(scroll){
+  if (!tgUnlocked()) { applyAppealGate(); try { $("apTgGate").scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} try { $("apTgGateBtn").focus({preventScroll:true}); } catch(e){} return; }
   var inp = apInputs();
   if (inp.user === null) { toast(t("apBadUser")); $("apUser").focus(); return; }
   var key = [inp.reason, inp.tone, inp.user, inp.date, inp.note].join("|");
@@ -778,12 +837,14 @@ $("apAgain").addEventListener("click", function(){ apGenerate(false); });
 $("apUser").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); apGenerate(true); } });
 var apCopyTimer = null;
 $("apCopy").addEventListener("click", function(){
+  if (!tgUnlocked()) { applyAppealGate(); return; }
   var txt = $("apText").value; if (!txt) return;
   function done(){ var b = $("apCopy"); b.textContent = t("apCopied"); b.classList.add("btn-ok"); toast(t("apCopied")); clearTimeout(apCopyTimer); apCopyTimer = setTimeout(function(){ b.textContent = t("apCopy"); b.classList.remove("btn-ok"); }, 2200); }
   function fb(){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); done(); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
 });
 
+applyAppealGate();
 if (location.hash === "#appeal") showTab("appeal", false);
 window.addEventListener("hashchange", function(){ showTab(location.hash === "#appeal" ? "appeal" : "check", false); });
 applyLang();
