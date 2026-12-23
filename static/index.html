@@ -242,6 +242,8 @@ html[dir=ltr] .fld select{background-position:right 10px center,right 16px cente
             <option value="fan" data-i18n="rs_fan">حساب معجبين أو أخبار رياضية</option>
             <option value="impersonation" data-i18n="rs_impersonation">انتحال شخصية</option>
             <option value="unintentional" data-i18n="rs_unintentional">مخالفة غير مقصودة</option>
+            <option value="counterfeit" data-i18n="rs_counterfeit">البضائع المزيفة</option>
+            <option value="abuse" data-i18n="rs_abuse">الإساءة والمضايقة</option>
           </select>
         </div>
         <div class="fld">
@@ -320,7 +322,7 @@ var T = {
   apTitle:"مولّد التماسات X للحسابات الموقوفة",apSub:"اختر سبب الإيقاف، واحصل على نص التماس إنجليزي مهذّب واحترافي جاهز للصق في نموذج X الرسمي. كل ضغطة على «صياغة نص مختلف» تعطيك نصاً جديداً غير مكرر.",
   apUser:"اسم الحساب",optional:"(اختياري)",apReason:"سبب الإيقاف",apDate:"تاريخ الإيقاف",apTone:"نبرة الالتماس",apNote:"ملاحظة إضافية",
   apNotePh:"مثال: الحساب عمره 8 سنوات، أو اكتب أي تفاصيل تهمك بالإنجليزية",apNoteHelp:"يفضّل كتابتها بالإنجليزية لأنها تُدرج كما هي داخل نص الالتماس.",
-  rs_mistaken:"خطأ آلي / غير معروف",rs_evasion:"التهرب من الحظر",rs_spam:"سبام أو نشاط آلي",rs_fan:"حساب معجبين أو أخبار رياضية",rs_impersonation:"انتحال شخصية",rs_unintentional:"مخالفة غير مقصودة",
+  rs_mistaken:"خطأ آلي / غير معروف",rs_evasion:"التهرب من الحظر",rs_spam:"سبام أو نشاط آلي",rs_fan:"حساب معجبين أو أخبار رياضية",rs_impersonation:"انتحال شخصية",rs_unintentional:"مخالفة غير مقصودة",rs_counterfeit:"البضائع المزيفة",rs_abuse:"الإساءة والمضايقة",
   tn_formal:"رسمي ومختصر",tn_polite:"مهذّب ومفصّل",tn_human:"طلب مراجعة بشرية",
   apGen:"✍️ صياغة الالتماس",apOutTitle:"نص الالتماس (بالإنجليزية)",apEdit:"يمكنك تعديل النص كما تريد قبل النسخ.",apCopy:"📋 نسخ النص",apCopied:"✓ تم النسخ",apAgain:"🔄 صياغة نص مختلف",apForm:"🔗 فتح نموذج الالتماس الرسمي في X",
   apMeta:"السبب: {r} · النبرة: {t}",apCount:"الصياغة رقم {n}",apPrefilled:"تم تعبئة الحساب @{u} من خانة الفحص.",apBadUser:"اسم الحساب غير صحيح. اكتب @username أو اترك الخانة فارغة.",
@@ -356,7 +358,7 @@ var T = {
   apTitle:"X Appeal Generator for Suspended Accounts",apSub:"Pick the suspension reason and get a polite, professional English appeal ready to paste into X's official form. Each click on \"Generate a different text\" gives you a new, non-repeated version.",
   apUser:"Account username",optional:"(optional)",apReason:"Suspension reason",apDate:"Suspension date",apTone:"Appeal tone",apNote:"Additional note",
   apNotePh:"e.g. The account is 8 years old, or any detail you want included (in English)",apNoteHelp:"Write it in English; it is inserted as-is into the appeal.",
-  rs_mistaken:"Automated mistake / unknown",rs_evasion:"Ban evasion",rs_spam:"Spam or automated activity",rs_fan:"Fan / sports news account",rs_impersonation:"Impersonation",rs_unintentional:"Unintentional violation",
+  rs_mistaken:"Automated mistake / unknown",rs_evasion:"Ban evasion",rs_spam:"Spam or automated activity",rs_fan:"Fan / sports news account",rs_impersonation:"Impersonation",rs_unintentional:"Unintentional violation",rs_counterfeit:"Counterfeit goods",rs_abuse:"Abuse & harassment",
   tn_formal:"Formal & brief",tn_polite:"Polite & detailed",tn_human:"Request human review",
   apGen:"✍️ Generate appeal",apOutTitle:"Appeal text (English)",apEdit:"You can edit the text before copying.",apCopy:"📋 Copy text",apCopied:"✓ Copied",apAgain:"🔄 Generate a different text",apForm:"🔗 Open X's official appeal form",
   apMeta:"Reason: {r} · Tone: {t}",apCount:"Version #{n}",apPrefilled:"Filled in @{u} from the account check.",apBadUser:"Invalid username. Enter @username or leave it empty.",
@@ -736,6 +738,22 @@ var AP = {
    "I did not mean to violate any policy. I have taken the time to read the X Rules again and I will make sure my account complies with them.",
    "Any violation on my part was a genuine mistake. I respect the rules of the platform and I would appreciate a chance to continue using my account properly.",
    "I regret any issue my account may have caused. I have learned from this and I will follow X's rules carefully."
+  ],
+  counterfeit: [
+   "I understand that the suspension may be related to X's counterfeit goods policy. My account does not sell, promote or distribute counterfeit goods, and I kindly ask for a manual human review of this decision.",
+   "To my knowledge, I have never used my account to advertise or offer fake or replica products. If one of my posts was flagged for counterfeit goods, I believe it was a misunderstanding, and I would be grateful if a member of your team could review it personally.",
+   "If a post on my account was flagged under the counterfeit goods policy, it may have been a personal photo or a comment that was misread by an automated system. I do not trade in counterfeit items, and I respectfully request a manual review.",
+   "My account is used for personal communication and discussion, not for selling or promoting any products, counterfeit or otherwise. I believe this may be a mistaken automated flag, and I kindly ask for it to be reviewed by a human.",
+   "I respect X's counterfeit goods policy and I have no intention of breaking it. I do not offer, share links to, or encourage the purchase of counterfeit goods. Please have a human reviewer take another look at my account.",
+   "I believe the counterfeit goods flag on my account was applied in error. The content I share is commentary and personal updates, not sales or promotion of any goods. I would appreciate a manual human review and the restoration of my account."
+  ],
+  abuse: [
+   "I understand that the suspension may be related to X's Abuse and Harassment policy. I had no intention of harassing or abusing anyone, and I kindly ask for a manual human review of my account.",
+   "If one of my replies or posts was flagged for abuse or harassment, I believe it may have been taken out of context. It was part of a normal conversation, and I did not mean to target or upset anyone. I respectfully request a manual review.",
+   "Some of my activity involves sports debates and discussions with other fans. If a reply was seen as harassment, that was never my intention, as it was simply part of a passionate but friendly exchange. I would be grateful if a human reviewer could look at it.",
+   "I respect X's Abuse and Harassment policy and I am committed to following it. I do not wish to harass, threaten or abuse anyone on the platform, and I will be more careful with how I express myself in the future. I kindly ask for a manual human review of my account.",
+   "I apologize if anything I posted was misunderstood as abusive. I had no intention to harm or harass anyone, and I kindly ask that a member of your team personally review the context of my account.",
+   "I believe the abuse and harassment flag on my account may be a misunderstanding. My replies were part of ordinary conversations and debates, and I would appreciate a manual human review and reconsideration of the suspension."
   ]
  },
  detail: [
@@ -832,7 +850,7 @@ function apGenerate(scroll){
 }
 function apUpdateMeta(inp){
   inp = inp || apInputs();
-  var rs = {mistaken:"rs_mistaken", evasion:"rs_evasion", spam:"rs_spam", fan:"rs_fan", impersonation:"rs_impersonation", unintentional:"rs_unintentional"}[inp.reason];
+  var rs = {mistaken:"rs_mistaken", evasion:"rs_evasion", spam:"rs_spam", fan:"rs_fan", impersonation:"rs_impersonation", unintentional:"rs_unintentional", counterfeit:"rs_counterfeit", abuse:"rs_abuse"}[inp.reason];
   var tn = {formal:"tn_formal", polite:"tn_polite", human:"tn_human"}[inp.tone];
   $("apMeta").textContent = t("apMeta").replace("{r}", t(rs)).replace("{t}", t(tn));
   $("apCount").textContent = apCount ? t("apCount").replace("{n}", apCount) : "";
